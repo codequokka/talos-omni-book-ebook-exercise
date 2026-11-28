@@ -1,0 +1,29 @@
+version: "3"
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  check-tools:
+    desc: mise で入れたコマンドが実行できるか確認する
+    cmds:
+      - task: check-tools:talosctl
+      - task: check-tools:kubectl
+      - task: check-tools:task
+
+  check-tools:talosctl:
+    desc: talosctl のバージョンを確認する
+    cmds:
+      - talosctl version --client --short
+
+  check-tools:kubectl:
+    desc: kubectl のバージョンを確認する
+    cmds:
+      - kubectl version --client
+
+  check-tools:task:
+    desc: task のバージョンを確認する
+    cmds:
+      - task --version
